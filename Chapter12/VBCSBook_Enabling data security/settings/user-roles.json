@@ -1,0 +1,15 @@
+{
+  "userroles":[
+    {
+      "name": "AdminRole",
+      "description": "",
+      "id": "AdminRole"
+    },
+    {
+      "name": "EmployeeRole",
+      "description": "",
+      "id": "EmployeeRole",
+      "defaultMapping": {}
+    }
+  ]
+}

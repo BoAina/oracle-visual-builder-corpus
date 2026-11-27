@@ -1,0 +1,9 @@
+{
+  "id": "opportunity",
+  "description": "Flow main",
+  "defaultPage": "opportunity-start",
+  "chains": {},
+  "services": {},
+  "types": {},
+  "variables": {}
+}

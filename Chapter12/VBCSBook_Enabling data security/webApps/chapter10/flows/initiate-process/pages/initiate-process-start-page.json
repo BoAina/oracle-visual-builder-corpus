@@ -1,0 +1,110 @@
+{
+  "pageModelVersion": "2010.0.0",
+  "title": "",
+  "description": "",
+  "variables": {
+    "amount": {
+      "type": "number"
+    },
+    "firstName": {
+      "type": "string"
+    },
+    "lastName": {
+      "type": "string"
+    },
+    "travelEndDate": {
+      "type": "string"
+    },
+    "travelReason": {
+      "type": "string"
+    },
+    "travelStartDate": {
+      "type": "string"
+    }
+  },
+  "metadata": {},
+  "types": {},
+  "chains": {
+    "ButtonActionChain": {
+      "description": "",
+      "root": "startProcess1",
+      "actions": {
+        "startProcess1": {
+          "module": "vb/extensions/process/action/builtin/startProcessAction",
+          "outcomes": {
+            "failure": "fireNotification1",
+            "success": "fireNotification2"
+          },
+          "parameters": {
+            "alias": "TravelReimbursement",
+            "interfaceId": "f@submitRequest",
+            "arguments": {
+              "travelEndDate": "{{ $page.variables.travelEndDate }}",
+              "firstName": "{{ $page.variables.firstName }}",
+              "lastName": "{{ $page.variables.lastName }}",
+              "amount": "{{ $page.variables.amount }}",
+              "emailAddress": "{{ $application.user.email }}",
+              "travelStartDate": "{{ $page.variables.travelStartDate }}",
+              "travelReason": "{{ $page.variables.travelReason }}"
+            }
+          }
+        },
+        "fireNotification1": {
+          "module": "vb/action/builtin/fireNotificationEventAction",
+          "parameters": {
+            "target": "leaf",
+            "summary": "[[ $chain.results.startProcess1.message.summary ]]",
+            "type": "error",
+            "displayMode": "persist"
+          }
+        },
+        "fireNotification2": {
+          "module": "vb/action/builtin/fireNotificationEventAction",
+          "parameters": {
+            "target": "leaf",
+            "summary": "[[\"You are request has been initiated with process id \" +$chain.results.startProcess1.content.id ]]",
+            "type": "confirmation"
+          }
+        }
+      },
+      "variables": {
+        "detail": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        }
+      }
+    }
+  },
+  "eventListeners": {
+    "ojButtonOjAction": {
+      "chains": [
+        {
+          "chainId": "ButtonActionChain",
+          "parameters": {
+            "detail": "{{ $event.detail }}"
+          }
+        }
+      ]
+    }
+  },
+  "imports": {
+    "components": {
+      "oj-form-layout": {
+        "path": "ojs/ojformlayout"
+      },
+      "oj-input-text": {
+        "path": "ojs/ojinputtext"
+      },
+      "oj-input-number": {
+        "path": "ojs/ojinputnumber"
+      },
+      "oj-input-date": {
+        "path": "ojs/ojdatetimepicker"
+      },
+      "oj-button": {
+        "path": "ojs/ojbutton"
+      }
+    }
+  }
+}

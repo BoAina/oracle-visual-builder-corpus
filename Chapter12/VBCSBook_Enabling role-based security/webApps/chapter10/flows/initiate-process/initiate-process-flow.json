@@ -1,0 +1,10 @@
+{
+  "flowModelVersion": "2010.0.0",
+  "id": "initiate-process",
+  "description": "Flow main",
+  "defaultPage": "initiate-process-start",
+  "chains": {},
+  "services": {},
+  "types": {},
+  "variables": {}
+}

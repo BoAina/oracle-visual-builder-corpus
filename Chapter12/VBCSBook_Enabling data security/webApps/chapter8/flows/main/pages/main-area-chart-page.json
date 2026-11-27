@@ -1,0 +1,45 @@
+{
+  "title": "",
+  "description": "",
+  "variables": {
+    "salesListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "businessObjects/getall_Sales",
+        "keyAttributes": "id",
+        "itemsPath": "items",
+        "responseType": "page:getallSalesResponse"
+      }
+    }
+  },
+  "metadata": {},
+  "types": {
+    "@decorators.getallSalesResponse": {
+      "endpoint": "getall_Sales",
+      "service": "businessObjects",
+      "path": "response"
+    },
+    "getallSalesResponse": {
+      "items": [
+        {
+          "amount": "number",
+          "department": "string",
+          "id": "number",
+          "year": "number"
+        }
+      ]
+    }
+  },
+  "chains": {},
+  "eventListeners": {},
+  "imports": {
+    "components": {
+      "oj-chart": {
+        "path": "ojs/ojchart"
+      },
+      "oj-chart-item": {
+        "path": "ojs/ojchart"
+      }
+    }
+  }
+}

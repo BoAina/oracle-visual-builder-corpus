@@ -1,0 +1,10 @@
+{
+  "flowModelVersion": "2010.0.0",
+  "id": "manage-processes",
+  "description": "Flow main",
+  "defaultPage": "manage-processes-start",
+  "chains": {},
+  "services": {},
+  "types": {},
+  "variables": {}
+}
