@@ -1,0 +1,21 @@
+{
+  "title": "",
+  "description": "",
+  "variables": {
+    "userid": {
+      "type": "string",
+      "input": "fromCaller"
+    }
+  },
+  "metadata": {},
+  "types": {},
+  "chains": {},
+  "eventListeners": {},
+  "imports": {
+    "components": {
+      "oj-input-text": {
+        "path": "ojs/ojinputtext"
+      }
+    }
+  }
+}

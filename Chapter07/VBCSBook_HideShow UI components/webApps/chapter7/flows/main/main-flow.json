@@ -1,0 +1,9 @@
+{
+  "id": "main",
+  "description": "Flow main",
+  "defaultPage": "main-onboard-employee",
+  "chains": {},
+  "services": {},
+  "types": {},
+  "variables": {}
+}
