@@ -1,0 +1,9 @@
+{
+  "id": "admin",
+  "description": "Flow main",
+  "defaultPage": "admin-start",
+  "chains": {},
+  "services": {},
+  "types": {},
+  "variables": {}
+}
