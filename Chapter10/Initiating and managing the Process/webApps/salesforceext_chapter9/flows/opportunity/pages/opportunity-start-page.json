@@ -1,0 +1,341 @@
+{
+  "pageModelVersion": "2010.0.0",
+  "title": "",
+  "description": "",
+  "variables": {
+    "getQueryListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "servicesDataV50_0/getQuery",
+        "keyAttributes": "Id",
+        "itemsPath": "records",
+        "responseType": "page:getQueryResponse",
+        "uriParameters": {
+          "q": "{{ $application.variables.OpportunityQuery }}"
+        }
+      }
+    },
+    "NewOpportunity": {
+      "type": "postSobjectsOpportunity"
+    },
+    "OLIADP": {
+      "type": "vb/ArrayDataProvider2",
+      "defaultValue": {
+        "itemType": "OLI",
+        "keyAttributes": [
+          "Id"
+        ]
+      }
+    },
+    "stageListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "businessObjects/getall_Stage",
+        "keyAttributes": "stageName",
+        "itemsPath": "items",
+        "responseType": "page:getallStageResponse"
+      }
+    }
+  },
+  "metadata": {},
+  "types": {
+    "@decorators.getallStageResponse": {
+      "endpoint": "getall_Stage",
+      "service": "businessObjects",
+      "path": "response"
+    },
+    "@decorators.getQueryResponse": {
+      "endpoint": "getQuery",
+      "service": "servicesDataV50_0",
+      "path": "response"
+    },
+    "@decorators.postSobjectsOpportunity": {
+      "endpoint": "postSobjectsOpportunity",
+      "service": "servicesDataV50_0",
+      "path": "request"
+    },
+    "getallStageResponse": {
+      "items": [
+        {
+          "stageName": "string"
+        }
+      ]
+    },
+    "getQueryResponse": {
+      "records": [
+        {
+          "Amount": "number",
+          "CloseDate": "string",
+          "Id": "string",
+          "IsWon": "boolean",
+          "Name": "string",
+          "Probability": "number",
+          "StageName": "string"
+        }
+      ]
+    },
+    "OLI": {
+      "Id": "string",
+      "Name": "string",
+      "ProductCode": "string",
+      "TotalPrice": "number",
+      "UnitPrice": "number"
+    },
+    "postSobjectsOpportunity": {
+      "AccountId": "string",
+      "Amount": "number",
+      "CloseDate": "string",
+      "Description": "any",
+      "IsPrivate": "boolean",
+      "Name": "string",
+      "StageName": "string"
+    }
+  },
+  "chains": {
+    "ButtonActionChain": {
+      "description": "",
+      "root": "callComponentMethod1",
+      "actions": {
+        "callComponentMethod1": {
+          "module": "vb/action/builtin/callComponentMethodAction",
+          "parameters": {
+            "component": "{{ document.getElementById('oli-dialog') }}",
+            "method": "close"
+          }
+        }
+      },
+      "variables": {
+        "detail": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        }
+      }
+    },
+    "ButtonActionChain1": {
+      "description": "",
+      "root": "callRestEndpoint1",
+      "actions": {
+        "callRestEndpoint1": {
+          "module": "vb/action/builtin/restAction",
+          "parameters": {
+            "endpoint": "servicesDataV50_0/postSobjectsOpportunity",
+            "body": "{{ $page.variables.NewOpportunity }}"
+          },
+          "outcomes": {
+            "failure": "fireNotification1",
+            "success": "fireDataProviderEvent1"
+          }
+        },
+        "fireNotification1": {
+          "module": "vb/action/builtin/fireNotificationEventAction",
+          "parameters": {
+            "target": "leaf",
+            "summary": "[[ $chain.results.callRestEndpoint1.message.summary ]]",
+            "type": "error",
+            "displayMode": "persist"
+          }
+        },
+        "fireDataProviderEvent1": {
+          "module": "vb/action/builtin/fireDataProviderEventAction",
+          "parameters": {
+            "target": "[[ $page.variables.getQueryListSDP ]]",
+            "refresh": null
+          }
+        }
+      },
+      "variables": {
+        "detail": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        }
+      }
+    },
+    "SingleSelectValueItemChangeChain": {
+      "description": "",
+      "root": "assignVariables1",
+      "actions": {
+        "assignVariables1": {
+          "module": "vb/action/builtin/assignVariablesAction",
+          "parameters": {
+            "$page.variables.NewOpportunity": {
+              "source": {
+                "AccountId": "{{ $variables.data.Id }}"
+              },
+              "reset": "none",
+              "auto": "always"
+            }
+          }
+        }
+      },
+      "variables": {
+        "key": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        },
+        "data": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        },
+        "metadata": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        }
+      }
+    },
+    "TableFirstSelectedRowChangeChain": {
+      "description": "",
+      "root": "callRestEndpoint1",
+      "actions": {
+        "callRestEndpoint1": {
+          "module": "vb/action/builtin/restAction",
+          "parameters": {
+            "endpoint": "servicesDataV50_0/getQuery",
+            "uriParams": {
+              "q": "{{ $application.variables.OpportunityLineItemQuery+\"'\" + $variables.rowKey+\"'\" }}"
+            }
+          },
+          "outcomes": {
+            "failure": "fireNotification1",
+            "success": "assignVariables1"
+          }
+        },
+        "fireNotification1": {
+          "module": "vb/action/builtin/fireNotificationEventAction",
+          "parameters": {
+            "target": "leaf",
+            "summary": "[[ $chain.results.callRestEndpoint1.message.summary ]]",
+            "type": "error",
+            "displayMode": "persist"
+          }
+        },
+        "assignVariables1": {
+          "module": "vb/action/builtin/assignVariablesAction",
+          "parameters": {
+            "$page.variables.OLIADP": {
+              "source": {
+                "data": "{{ $chain.results.callRestEndpoint1.body.records }}"
+              },
+              "reset": "none",
+              "auto": "always",
+              "mapping": {
+                "$target.data": {
+                  "source": "$source.data",
+                  "reset": "empty"
+                }
+              }
+            }
+          },
+          "outcomes": {
+            "success": "callComponentMethod1"
+          }
+        },
+        "callComponentMethod1": {
+          "module": "vb/action/builtin/callComponentMethodAction",
+          "parameters": {
+            "component": "{{ document.getElementById('oli-dialog') }}",
+            "method": "open"
+          }
+        }
+      },
+      "variables": {
+        "rowKey": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        },
+        "rowData": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        }
+      }
+    }
+  },
+  "eventListeners": {
+    "ojButtonOjAction": {
+      "chains": [
+        {
+          "chainId": "ButtonActionChain",
+          "parameters": {
+            "detail": "{{ $event.detail }}"
+          }
+        }
+      ]
+    },
+    "ojButtonOjAction2": {
+      "chains": [
+        {
+          "chainId": "ButtonActionChain1",
+          "parameters": {
+            "detail": "{{ $event.detail }}"
+          }
+        }
+      ]
+    },
+    "ojSelectSingleValueItem": {
+      "chains": [
+        {
+          "chainId": "SingleSelectValueItemChangeChain",
+          "parameters": {
+            "key": "{{$event.detail.value.key}}",
+            "data": "{{$event.detail.value.data}}",
+            "metadata": "{{$event.detail.value.metadata}}"
+          }
+        }
+      ]
+    },
+    "ojTableFirstSelectedRow": {
+      "chains": [
+        {
+          "chainId": "TableFirstSelectedRowChangeChain",
+          "parameters": {
+            "rowKey": "{{$event.detail.value.key}}",
+            "rowData": "{{$event.detail.value.data}}"
+          }
+        }
+      ]
+    }
+  },
+  "imports": {
+    "components": {
+      "oj-table": {
+        "path": "ojs/ojtable"
+      },
+      "oj-dialog": {
+        "path": "ojs/ojdialog"
+      },
+      "oj-button": {
+        "path": "ojs/ojbutton"
+      },
+      "oj-form-layout": {
+        "path": "ojs/ojformlayout"
+      },
+      "oj-input-text": {
+        "path": "ojs/ojinputtext"
+      },
+      "oj-select-single": {
+        "path": "ojs/ojselectsingle"
+      },
+      "oj-input-number": {
+        "path": "ojs/ojinputnumber"
+      },
+      "oj-radioset": {
+        "path": "ojs/ojradioset"
+      },
+      "oj-option": {
+        "path": "ojs/ojoption"
+      },
+      "oj-input-date": {
+        "path": "ojs/ojdatetimepicker"
+      },
+      "oj-text-area": {
+        "path": "ojs/ojinputtext"
+      }
+    }
+  }
+}

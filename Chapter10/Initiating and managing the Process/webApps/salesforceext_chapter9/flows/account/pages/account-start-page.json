@@ -1,0 +1,93 @@
+{
+  "pageModelVersion": "2010.0.0",
+  "title": "",
+  "description": "",
+  "variables": {
+    "NewAccount": {
+      "type": "postSobjectsAccount"
+    }
+  },
+  "metadata": {},
+  "types": {
+    "@decorators.postSobjectsAccount": {
+      "endpoint": "postSobjectsAccount",
+      "service": "servicesDataV50_0",
+      "path": "request"
+    },
+    "postSobjectsAccount": {
+      "Name": "string"
+    }
+  },
+  "chains": {
+    "ButtonActionChain": {
+      "description": "",
+      "root": "callRestEndpoint1",
+      "actions": {
+        "callRestEndpoint1": {
+          "module": "vb/action/builtin/restAction",
+          "parameters": {
+            "endpoint": "servicesDataV50_0/postSobjectsAccount",
+            "body": "{{ $page.variables.NewAccount }}"
+          },
+          "outcomes": {
+            "failure": "fireNotification1",
+            "success": "callActionChain1"
+          }
+        },
+        "fireNotification1": {
+          "module": "vb/action/builtin/fireNotificationEventAction",
+          "parameters": {
+            "target": "leaf",
+            "summary": "[[ $chain.results.callRestEndpoint1.message.summary ]]",
+            "type": "error",
+            "displayMode": "persist"
+          }
+        },
+        "callActionChain1": {
+          "module": "vb/action/builtin/callChainAction",
+          "parameters": {
+            "id": "application:loadData"
+          }
+        }
+      },
+      "variables": {
+        "detail": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        }
+      }
+    }
+  },
+  "eventListeners": {
+    "ojButton15796142931OjAction": {
+      "chains": [
+        {
+          "chainId": "ButtonActionChain",
+          "parameters": {
+            "detail": "{{ $event.detail }}"
+          }
+        }
+      ]
+    }
+  },
+  "imports": {
+    "components": {
+      "oj-table": {
+        "path": "ojs/ojtable"
+      },
+      "oj-form-layout": {
+        "path": "ojs/ojformlayout"
+      },
+      "oj-input-text": {
+        "path": "ojs/ojinputtext"
+      },
+      "oj-button": {
+        "path": "ojs/ojbutton"
+      },
+      "oj-label": {
+        "path": "ojs/ojlabel"
+      }
+    }
+  }
+}

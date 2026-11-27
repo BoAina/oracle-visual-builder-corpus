@@ -1,0 +1,157 @@
+{
+  "applicationModelVersion": "2010.0.0",
+  "id": "salesforceext_chapter9",
+  "description": "A new VB app",
+  "defaultPage": "shell",
+  "chains": {
+    "loadData": {
+      "root": "callRestEndpoint1",
+      "description": "",
+      "variables": {},
+      "actions": {
+        "callRestEndpoint1": {
+          "module": "vb/action/builtin/restAction",
+          "parameters": {
+            "endpoint": "servicesDataV50_0/getQuery",
+            "uriParams": {
+              "q": "{{ $application.variables.AccountQuery }}"
+            }
+          },
+          "outcomes": {
+            "failure": "fireNotification1",
+            "success": "assignVariables1"
+          }
+        },
+        "fireNotification1": {
+          "module": "vb/action/builtin/fireNotificationEventAction",
+          "parameters": {
+            "target": "leaf",
+            "summary": "[[ $chain.results.callRestEndpoint1.message.summary ]]",
+            "type": "error",
+            "displayMode": "persist"
+          }
+        },
+        "assignVariables1": {
+          "module": "vb/action/builtin/assignVariablesAction",
+          "parameters": {
+            "$application.variables.Accounts": {
+              "source": {
+                "data": "{{ $chain.results.callRestEndpoint1.body.records }}"
+              },
+              "reset": "none",
+              "auto": "always",
+              "mapping": {
+                "$target.data": {
+                  "source": "$source.data",
+                  "reset": "empty"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "resourceChangedHandler": {
+      "root": "fireNotification1",
+      "description": "Displays a notification message when application has been updated and needs to be refreshed.",
+      "variables": {
+        "event": {
+          "required": false,
+          "input": "fromCaller",
+          "type": {
+            "error": {
+              "detail": "string"
+            }
+          }
+        }
+      },
+      "actions": {
+        "fireNotification1": {
+          "module": "vb/action/builtin/fireNotificationEventAction",
+          "parameters": {
+            "summary": "[[ $chain.variables.event.error.detail ]]",
+            "target": "leaf"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "servicesDataV50_0": {
+      "path": "./services/servicesDataV50_0/openapi3.json"
+    },
+    "businessObjects": {
+      "path": "vb-catalog://services/businessObjects"
+    }
+  },
+  "translations": {
+    "app": {
+      "path": "./resources/strings/app/nls/app-strings"
+    }
+  },
+  "events": {
+    "navigateToItem": {
+      "payloadType": {
+        "item": "string"
+      },
+      "description": "Event to configure navigation between items/tabs."
+    }
+  },
+  "types": {
+    "Account": {
+      "Id": "string",
+      "Industry": "string",
+      "Name": "string",
+      "Type": "string"
+    }
+  },
+  "variables": {
+    "AccountQuery": {
+      "type": "string",
+      "defaultValue": "select Id,Name,Type,Industry from Account"
+    },
+    "Accounts": {
+      "type": "vb/ArrayDataProvider2",
+      "defaultValue": {
+        "itemType": "Account",
+        "keyAttributes": [
+          "Id"
+        ]
+      }
+    },
+    "OpportunityLineItemQuery": {
+      "type": "string",
+      "defaultValue": "select Id,Name,TotalPrice,UnitPrice,ProductCode from OpportunityLineItem where OpportunityId="
+    },
+    "OpportunityQuery": {
+      "type": "string",
+      "defaultValue": "select Id,Name,Stagename,Amount,Closedate,Probability,Iswon from opportunity"
+    }
+  },
+  "eventListeners": {
+    "vbEnter": {
+      "chains": [
+        {
+          "chainId": "loadData",
+          "parameters": {}
+        }
+      ]
+    },
+    "vbResourceChanged": {
+      "chains": [
+        {
+          "chainId": "resourceChangedHandler",
+          "parameters": {
+            "event": "{{ $event }}"
+          }
+        }
+      ]
+    }
+  },
+  "userConfig": {
+    "type": "vb/DefaultSecurityProvider",
+    "configuration": {},
+    "embedding": "deny"
+  },
+  "security": {}
+}

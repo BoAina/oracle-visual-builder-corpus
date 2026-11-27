@@ -1,0 +1,50 @@
+{
+  "pageModelVersion": "2010.0.0",
+  "title": "",
+  "description": "",
+  "variables": {
+    "countriesListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "businessObjects/getall_Countries",
+        "keyAttributes": "id",
+        "itemsPath": "items",
+        "responseType": "page:getallCountriesResponse"
+      }
+    }
+  },
+  "metadata": {},
+  "types": {
+    "@decorators.getallCountriesResponse": {
+      "endpoint": "getall_Countries",
+      "service": "businessObjects",
+      "path": "response"
+    },
+    "getallCountriesResponse": {
+      "items": [
+        {
+          "birthrate": "number",
+          "country": "string",
+          "deathrate": "number",
+          "gDP": "number",
+          "id": "number",
+          "literacy": "number",
+          "population": "number",
+          "region": "string"
+        }
+      ]
+    }
+  },
+  "chains": {},
+  "eventListeners": {},
+  "imports": {
+    "components": {
+      "oj-table": {
+        "path": "ojs/ojtable"
+      },
+      "oj-input-number": {
+        "path": "ojs/ojinputnumber"
+      }
+    }
+  }
+}

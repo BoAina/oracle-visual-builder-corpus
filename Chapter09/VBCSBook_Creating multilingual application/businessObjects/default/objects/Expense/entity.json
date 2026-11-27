@@ -1,0 +1,113 @@
+{
+    "fields": [
+        {
+            "displayLabel": "Id",
+            "internal": true,
+            "key": true,
+            "name": "id",
+            "oid": "bfddaf64-891b-4158-ac62-c833764ee25b",
+            "required": true,
+            "type": "number",
+            "unique": true
+        },
+        {
+            "displayLabel": "Created",
+            "internal": true,
+            "name": "creationDate",
+            "oid": "725a2cd5-a2bf-4a3d-a9dc-1ca0211d1db7",
+            "type": "datetime"
+        },
+        {
+            "displayLabel": "Last Updated",
+            "internal": true,
+            "name": "lastUpdateDate",
+            "oid": "e9048155-ff3d-4aa8-b64f-692a749e5d1d",
+            "type": "datetime"
+        },
+        {
+            "displayLabel": "Created By",
+            "internal": true,
+            "name": "createdBy",
+            "oid": "b8389f95-ddd2-4747-b975-49519691334e",
+            "type": "string"
+        },
+        {
+            "displayLabel": "Last Updated By",
+            "internal": true,
+            "name": "lastUpdatedBy",
+            "oid": "d75d18cc-e24a-4c3a-8001-06499ec96539",
+            "type": "string"
+        },
+        {
+            "displayLabel": "<internal>",
+            "hidden": true,
+            "internal": true,
+            "name": "abcsChangeNumber",
+            "oid": "6d962cf5-6ec9-4d80-a125-f2a7314f4a3e",
+            "type": "number"
+        },
+        {
+            "name": "subject",
+            "oid": "8e6b3be4-0070-467c-b13c-62a1445480ff",
+            "displayLabel": "Subject",
+            "type": "string"
+        },
+        {
+            "name": "description",
+            "oid": "fc8133e9-dea5-4348-b754-4b9d387e8dc9",
+            "displayLabel": "Description",
+            "type": "string"
+        },
+        {
+            "name": "amount",
+            "oid": "869f9c6c-3cd8-42dd-8381-3670743b2517",
+            "displayLabel": "Amount",
+            "type": "number"
+        },
+        {
+            "name": "approved",
+            "oid": "4884f444-f6a4-4b09-9ab3-9be0a6bceaba",
+            "displayLabel": "Approved",
+            "type": "boolean"
+        },
+        {
+            "name": "employeeId",
+            "oid": "91b7fbf2-bd50-4065-a2eb-35060cf2d065",
+            "displayLabel": "Employee Id",
+            "type": "reference"
+        }
+    ],
+    "name": "Expense",
+    "oid": "83d1b958-fc5e-4756-b555-25d595174e49",
+    "displayLabel": "Expense",
+    "relationships": [
+        {
+            "name": "employeeIdObject",
+            "reverseRelationship": "expenseCollection",
+            "targetEntity": "Employee",
+            "type": "outgoing",
+            "exposeAccessor": true,
+            "mappingField": "employeeId",
+            "deleteRule": "restrict"
+        }
+    ],
+    "triggers": [
+        {
+            "definition": "// Field Trigger Beginning \nprintln 'Field Trigger started: Approval Trigger, business object: Expense, field: amount';\n\ntry {\n\n  // Execute Conditionally Criterion (Amount is less than 100)\n  def codeCriterion_1 = (amount < 100);\n  println \"Trigger condition (amount < 100) is \" + codeCriterion_1;\n  if (codeCriterion_1) {\n    // Action Group (Action Group)\n    approved = true;\n\n    return;\n  }\n  // Execute Conditionally Criterion (Execute Conditionally)\n  // No Condition Supplied\n  if (false) {\n    // Action Group (Action Group)\n    return;\n  }\n\n} finally {\n\n  // Field Trigger End \n  println 'Field Trigger ended: Approval Trigger';\n\n}",
+            "displayName": "Approval Trigger",
+            "name": "amount_Field_Rule_0",
+            "refId": "b4be398b-6dd2-4e1a-a577-b14328ecb84d",
+            "type": "Modify",
+            "onProperty": "amount"
+        }
+    ],
+    "validators": [
+        {
+            "definition": "amount > 0 && amount <=500\n",
+            "displayName": "Amount validator",
+            "errorMessage": "The amount must be between 1 to 500",
+            "name": "Validation_Rule_0",
+            "refId": "2e929dce-31de-4035-8564-4798cdcb8b4a"
+        }
+    ]
+}

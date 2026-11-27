@@ -1,0 +1,9 @@
+{
+  "id": "initiate-process",
+  "description": "Flow main",
+  "defaultPage": "initiate-process-start",
+  "chains": {},
+  "services": {},
+  "types": {},
+  "variables": {}
+}

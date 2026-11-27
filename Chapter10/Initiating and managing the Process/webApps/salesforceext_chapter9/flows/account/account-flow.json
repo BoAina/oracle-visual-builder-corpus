@@ -1,0 +1,10 @@
+{
+  "flowModelVersion": "2010.0.0",
+  "id": "account",
+  "description": "Flow main",
+  "defaultPage": "account-start",
+  "chains": {},
+  "services": {},
+  "types": {},
+  "variables": {}
+}

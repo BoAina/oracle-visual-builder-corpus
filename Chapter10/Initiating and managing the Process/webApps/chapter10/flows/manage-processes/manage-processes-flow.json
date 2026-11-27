@@ -1,0 +1,9 @@
+{
+  "id": "manage-processes",
+  "description": "Flow main",
+  "defaultPage": "manage-processes-start",
+  "chains": {},
+  "services": {},
+  "types": {},
+  "variables": {}
+}

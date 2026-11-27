@@ -1,0 +1,9 @@
+{
+  "id": "account",
+  "description": "Flow main",
+  "defaultPage": "account-start",
+  "chains": {},
+  "services": {},
+  "types": {},
+  "variables": {}
+}

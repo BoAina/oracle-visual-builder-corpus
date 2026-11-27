@@ -1,0 +1,47 @@
+{
+  "pageModelVersion": "2010.0.0",
+  "title": "",
+  "description": "",
+  "variables": {
+    "getUsersListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "api/getUsers",
+        "keyAttributes": "id",
+        "itemsPath": "data",
+        "responseType": "page:getUsersResponse"
+      }
+    }
+  },
+  "metadata": {},
+  "types": {
+    "@decorators.getUsersResponse": {
+      "endpoint": "getUsers",
+      "service": "api",
+      "path": "response"
+    },
+    "getUsersResponse": {
+      "data": [
+        {
+          "avatar": "string",
+          "email": "string",
+          "first_name": "string",
+          "id": "number",
+          "last_name": "string"
+        }
+      ]
+    }
+  },
+  "chains": {},
+  "eventListeners": {},
+  "imports": {
+    "components": {
+      "oj-list-view": {
+        "path": "ojs/ojlistview"
+      },
+      "oj-vb-list-item": {
+        "path": "vb/components/list-item/loader"
+      }
+    }
+  }
+}

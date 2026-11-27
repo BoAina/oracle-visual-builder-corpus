@@ -1,0 +1,117 @@
+{
+  "pageModelVersion": "2010.0.0",
+  "title": "",
+  "description": "",
+  "variables": {
+    "getUsersListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "jsonplaceholderTypicodeCom/getUsers",
+        "keyAttributes": "id",
+        "itemsPath": "",
+        "responseType": "page:getUsersResponse"
+      }
+    }
+  },
+  "metadata": {},
+  "types": {
+    "@decorators.getUsersResponse": {
+      "endpoint": "getUsers",
+      "service": "jsonplaceholderTypicodeCom",
+      "path": "response"
+    },
+    "getUsersResponse": [
+      {
+        "email": "string",
+        "id": "number",
+        "name": "string",
+        "phone": "string",
+        "username": "string",
+        "website": "string"
+      }
+    ]
+  },
+  "chains": {
+    "TableFirstSelectedRowChangeChain": {
+      "description": "",
+      "root": "callRestEndpointUserInformation",
+      "actions": {
+        "fireNotification1": {
+          "module": "vb/action/builtin/fireNotificationEventAction",
+          "parameters": {
+            "target": "leaf",
+            "summary": "[[ $chain.results.callRestEndpointUserInformation.message.summary ]]",
+            "type": "error",
+            "displayMode": "persist"
+          }
+        },
+        "callRestEndpointUserInformation": {
+          "module": "vb/action/builtin/restAction",
+          "parameters": {
+            "endpoint": "jsonplaceholderTypicodeCom/getUsersUserid",
+            "uriParams": {
+              "userid": "{{ $variables.rowKey }}"
+            }
+          },
+          "outcomes": {
+            "failure": "fireNotification1",
+            "success": "assignVariablesRestResponse"
+          }
+        },
+        "assignVariablesRestResponse": {
+          "module": "vb/action/builtin/assignVariablesAction",
+          "parameters": {
+            "$flow.variables.UserInformation": {
+              "source": "{{ $chain.results.callRestEndpointUserInformation.body }}",
+              "auto": "always"
+            }
+          },
+          "outcomes": {
+            "success": "navigateToPageUserInformation"
+          }
+        },
+        "navigateToPageUserInformation": {
+          "module": "vb/action/builtin/navigateToPageAction",
+          "parameters": {
+            "page": "main-user-information",
+            "params": {
+              "userid": "{{ $application.user.username }}"
+            }
+          }
+        }
+      },
+      "variables": {
+        "rowKey": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        },
+        "rowData": {
+          "required": true,
+          "type": "any",
+          "input": "fromCaller"
+        }
+      }
+    }
+  },
+  "eventListeners": {
+    "ojTableFirstSelectedRow": {
+      "chains": [
+        {
+          "chainId": "TableFirstSelectedRowChangeChain",
+          "parameters": {
+            "rowKey": "{{$event.detail.value.key}}",
+            "rowData": "{{$event.detail.value.data}}"
+          }
+        }
+      ]
+    }
+  },
+  "imports": {
+    "components": {
+      "oj-table": {
+        "path": "ojs/ojtable"
+      }
+    }
+  }
+}
