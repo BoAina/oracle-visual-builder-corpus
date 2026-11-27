@@ -1,0 +1,3 @@
+id,creationDate,lastUpdateDate,createdBy,lastUpdatedBy,doctorName,expertise,address,appointmentDateTime,appointmentNote,doctorEmail
+2,2021-01-21T10:38:55,2021-01-21T10:38:55.016,ankur.jain1@techsupper.com,ankur.jain1@techsupper.com,Dr. Nancy,Gastroenterologists,Janakpuri,2021-01-22T01:10:00,I would like to meet you to discuss my acidity problem.,nancy@for.com
+3,2021-01-21T10:41:29,2021-01-21T10:41:29.003,ankur.jain1@techsupper.com,ankur.jain1@techsupper.com,Dr. Nirmal,Gastroenterologists,Noida-Sec26,2021-01-21T02:10:00,Would like to meet you doctor for any urgent issue.,nirmal@aim.com

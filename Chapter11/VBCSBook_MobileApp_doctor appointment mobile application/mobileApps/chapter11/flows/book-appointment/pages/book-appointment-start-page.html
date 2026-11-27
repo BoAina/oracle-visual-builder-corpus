@@ -1,0 +1,38 @@
+<oj-ext-mobile-page-template id="page-template" page-title="Available Doctors">
+  
+  <div class="oj-flex-item oj-flex oj-sm-flex-direction-column oj-sm-flex-wrap-nowrap">
+    <oj-list-view id="page-list-view" data="[[$page.variables.doctorsListSDP]]">
+      <template slot="itemTemplate">
+        <li class="oj-swipeactions-container">
+          <oj-swipe-actions class="oj-listview-item-layout" on-oj-action="[[$page.listeners.ojSwipeActionsPerformed]]">
+            <oj-list-item-layout>
+              <div slot="leading">
+            <oj-bind-text value="[[ $current.data.doctorName ]]"></oj-bind-text>
+              </div>
+              <div slot="overline">
+            <oj-rating-gauge value="[[ $current.data.rating ]]" class="oj-sm-flex-initial" selected-state.color="green"
+              readonly=""></oj-rating-gauge>
+              </div>
+              <div>
+            <oj-bind-text value="[[ $current.data.expertise ]]"></oj-bind-text>
+              </div>
+              <div slot="metadata">
+            <oj-bind-text value="[[ $current.data.address ]]"></oj-bind-text>
+              </div>
+            </oj-list-item-layout>
+            <template slot="end">
+              <oj-option value="View">
+            <oj-bind-text value="View"></oj-bind-text>
+            <span slot="startIcon" style="width: auto;" class="vb-icon vb-icon-hand"></span>
+              </oj-option>
+              <oj-option value="Appointment">
+            <oj-bind-text value="Appointment"></oj-bind-text>
+            <span slot="startIcon" style="width: auto;" class="vb-icon vb-icon-hand"></span>
+              </oj-option>
+            </template>
+          </oj-swipe-actions>
+        </li>
+      </template>
+    </oj-list-view>
+  </div>
+</oj-ext-mobile-page-template>

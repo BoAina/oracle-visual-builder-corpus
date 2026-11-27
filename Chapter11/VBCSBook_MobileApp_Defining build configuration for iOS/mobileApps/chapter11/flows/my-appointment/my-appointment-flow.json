@@ -1,0 +1,10 @@
+{
+  "flowModelVersion": "2010.0.0",
+  "id": "my-appointment",
+  "description": "Flow main",
+  "defaultPage": "my-appointment-start",
+  "chains": {},
+  "services": {},
+  "types": {},
+  "variables": {}
+}

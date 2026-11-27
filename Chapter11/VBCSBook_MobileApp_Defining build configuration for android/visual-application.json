@@ -1,0 +1,11 @@
+{
+    "vbcs.dt.version": "20200707-20.10.1:20200722-bufp_41222::20200921-bufp_41649",
+    "dependencies": {
+        "upgrade": "micro",
+        "paths": {
+            "jet": "https://static.oracle.com/cdn/jet/9.0.5",
+            "visualRuntime": "https://static.oracle.com/cdn/vb/2010.1.0"
+        }
+    },
+    "source.version": "2010"
+}

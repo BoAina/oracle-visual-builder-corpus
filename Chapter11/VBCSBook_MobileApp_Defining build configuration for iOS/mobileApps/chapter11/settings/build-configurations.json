@@ -1,0 +1,36 @@
+{
+    "buildProfiles": {
+        "androidProfiles": [
+            {
+                "OS": "android",
+                "profileId": "AndroidBuild1_03533091881750836",
+                "profileName": "AndroidBuild1",
+                "appID": "vbcs.chapter11.VBCSBook_MobileApp.appid",
+                "buildType": "release",
+                "versionName": "1.0.0",
+                "versionCode": 1,
+                "keystorePassword": "vb_35a629c1-76ac-4c78-91d0-db22f46a793d",
+                "keyAlias": "key0",
+                "keyPassword": "vb_5f387cf4-243b-4dc2-8371-0c496eb8539f",
+                "keystoreFile": "vb_dda2a9e7-4f9b-4c52-a222-8b4e335bc1b4",
+                "customTemplateId": ""
+            }
+         ],
+        "iosProfiles": [
+            {
+                "OS": "ios",
+                "profileId": "iOSBuild1_04629527535689344",
+                "profileName": "iOSBuild1",
+                "buildType": "debug",
+                "bundleID": "vbcs.chapter11.vbcsbook_mobileapp.bundleid",
+                "versionName": "1.0.0",
+                "versionCode": "1.0.0",
+                "certificateFile": "vb_59083717-78fc-4d94-a37f-5383057dfd1d",
+                "certificatePassword": "vb_0b300197-d328-4c2a-85ed-d5b10f2e6a78",
+                "provisioningProfileFile": "vb_0da046aa-8d23-44e7-ac5d-85c17eb80ec7",
+                "signingIdentity": "iPhone Distribution: TechSupper (Y1TDVM1P2K)",
+                "customTemplateId": ""
+            }
+         ]
+    }
+}

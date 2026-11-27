@@ -1,0 +1,23 @@
+<oj-ext-mobile-page-template id="page-template" page-title="My Appointments">
+  
+  <div class="oj-flex-item oj-flex oj-sm-flex-direction-column oj-sm-flex-wrap-nowrap">
+    <oj-list-view id="page-list-view" data="[[$page.variables.appointmentListSDP]]">
+      <template slot="itemTemplate">
+        <oj-list-item-layout>
+          <div slot="leading">
+            <oj-bind-text value="[[ $current.data.doctorName ]]"></oj-bind-text>
+          </div>
+          <div slot="overline">
+            <oj-bind-text value="[[ $current.data.expertise ]]"></oj-bind-text>
+          </div>
+          <div>
+            <oj-bind-text value="[[ $current.data.address ]]"></oj-bind-text>
+          </div>
+          <div slot="metadata">
+            <oj-bind-text value="[[ $current.data.appointmentDateTime ]]"></oj-bind-text>
+          </div>
+        </oj-list-item-layout>
+      </template>
+    </oj-list-view>
+  </div>
+</oj-ext-mobile-page-template>
